@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import portrait from '../assets/guilherme.jpg'
 import {
   perfil,
@@ -10,14 +10,31 @@ import {
 import './Home.css'
 
 const SECTIONS = [
-  { id: 'sobre', label: 'Sobre mim', index: '01' },
-  { id: 'experiencia', label: 'Experiência', index: '02' },
-  { id: 'habilidades', label: 'Habilidades', index: '03' },
-  { id: 'formacao', label: 'Formação', index: '04' },
+  { id: 'sobre', label: 'Sobre mim', short: 'Sobre', index: '01' },
+  { id: 'experiencia', label: 'Experiência', short: 'Exp.', index: '02' },
+  { id: 'habilidades', label: 'Habilidades', short: 'Skills', index: '03' },
+  { id: 'formacao', label: 'Formação', short: 'Form.', index: '04' },
 ]
+
+function useDesktopHover() {
+  const [enabled, setEnabled] = useState(false)
+
+  useEffect(() => {
+    const query = window.matchMedia(
+      '(hover: hover) and (pointer: fine) and (min-width: 960px)',
+    )
+    const sync = () => setEnabled(query.matches)
+    sync()
+    query.addEventListener('change', sync)
+    return () => query.removeEventListener('change', sync)
+  }, [])
+
+  return enabled
+}
 
 export default function Home() {
   const [active, setActive] = useState(null)
+  const desktopHover = useDesktopHover()
 
   return (
     <div className={`home ${active ? `home--open home--${active}` : ''}`}>
@@ -51,11 +68,7 @@ export default function Home() {
           >
             GitHub
           </a>
-          <a
-            href={perfil.cv}
-            download
-            className="home__cv"
-          >
+          <a href={perfil.cv} download className="home__cv">
             Baixar CV
           </a>
         </nav>
@@ -63,39 +76,57 @@ export default function Home() {
 
       <div
         className="home__panels"
-        onMouseLeave={() => setActive(null)}
+        onMouseLeave={() => {
+          if (desktopHover) setActive(null)
+        }}
       >
-        {SECTIONS.map((section) => (
-          <section
-            key={section.id}
-            id={section.id}
-            className={`panel ${active === section.id ? 'panel--active' : ''}`}
-            onMouseEnter={() => setActive(section.id)}
-            onFocus={() => setActive(section.id)}
-            onClick={(e) => {
-              if (e.target.closest('a')) return
-              setActive((current) =>
-                current === section.id ? null : section.id,
-              )
-            }}
-            tabIndex={0}
-          >
-            <div className="panel__rail">
-              <span className="panel__index">{section.index}</span>
-              <h2 className="panel__title">{section.label}</h2>
-              <span className="panel__hint" aria-hidden="true">
-                {active === section.id ? '−' : '+'}
-              </span>
-            </div>
+        {SECTIONS.map((section) => {
+          const isActive = active === section.id
 
-            <div className="panel__body">
-              {section.id === 'sobre' && <SobrePanel />}
-              {section.id === 'experiencia' && <ExperienciaPanel />}
-              {section.id === 'habilidades' && <HabilidadesPanel />}
-              {section.id === 'formacao' && <FormacaoPanel />}
-            </div>
-          </section>
-        ))}
+          return (
+            <section
+              key={section.id}
+              id={section.id}
+              className={`panel ${isActive ? 'panel--active' : ''}`}
+              onMouseEnter={() => {
+                if (desktopHover) setActive(section.id)
+              }}
+            >
+              <button
+                type="button"
+                className="panel__rail"
+                aria-expanded={isActive}
+                aria-controls={`${section.id}-content`}
+                onClick={() => {
+                  if (desktopHover) return
+                  setActive((current) =>
+                    current === section.id ? null : section.id,
+                  )
+                }}
+              >
+                <span className="panel__index">{section.index}</span>
+                <h2 className="panel__title">
+                  <span className="panel__title-short">{section.short}</span>
+                  <span className="panel__title-full">{section.label}</span>
+                </h2>
+                <span className="panel__hint" aria-hidden="true">
+                  {isActive ? '−' : '+'}
+                </span>
+              </button>
+
+              <div
+                className="panel__body"
+                id={`${section.id}-content`}
+                hidden={!isActive && !desktopHover}
+              >
+                {section.id === 'sobre' && <SobrePanel />}
+                {section.id === 'experiencia' && <ExperienciaPanel />}
+                {section.id === 'habilidades' && <HabilidadesPanel />}
+                {section.id === 'formacao' && <FormacaoPanel />}
+              </div>
+            </section>
+          )
+        })}
       </div>
     </div>
   )
