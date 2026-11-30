@@ -179,6 +179,46 @@ export const habilidades = [
   },
 ]
 
+export const portfolio = [
+  {
+    nome: 'AçoFácil — E-commerce de Parafusos e Fixadores',
+    tipo: 'E-commerce B2B/B2C',
+    url: 'https://guilherme.fwh.is/index.php',
+    resumo:
+      'Loja virtual completa para comercialização de parafusos, porcas, arruelas e barras roscadas com padrão industrial (DIN/ISO). Desenvolvida ponta a ponta para atender obra e oficina, com catálogo técnico, regras de preço e experiência de compra para atacado e varejo.',
+    destaques: [
+      {
+        titulo: 'Catálogo técnico industrial',
+        texto:
+          'Linhas de parafusos (sextavado, Allen, francês, autobrocante), porcas, arruelas e barras roscadas métricas/polegadas, com SKUs técnicos e normas DIN/ISO.',
+      },
+      {
+        titulo: 'Jornada de compra e conversão',
+        texto:
+          'Home com destaques, benefícios claros (5% no Pix, atacado/varejo, frete grátis acima de R$ 199,90) e navegação por tipo de fixação até o catálogo.',
+      },
+      {
+        titulo: 'Operação comercial',
+        texto:
+          'Estrutura voltada a venda por pacotes e caixas, com foco em bitola correta, materiais (inox, zincado, temperado) e atendimento comercial.',
+      },
+      {
+        titulo: 'Entrega web em PHP',
+        texto:
+          'Aplicação web publicada em produção, com vitrine, páginas de produto e fluxo de contato/venda para clientes finais e empresas.',
+      },
+    ],
+    tags: [
+      'PHP',
+      'E-commerce',
+      'Catálogo técnico',
+      'DIN/ISO',
+      'Atacado & Varejo',
+      'UX de conversão',
+    ],
+  },
+]
+
 export const formacao = {
   academica: [
     {

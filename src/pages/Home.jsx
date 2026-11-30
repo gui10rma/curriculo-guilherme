@@ -6,6 +6,7 @@ import {
   experiencias,
   habilidades,
   formacao,
+  portfolio,
 } from '../data/curriculo'
 import './Home.css'
 
@@ -14,6 +15,7 @@ const SECTIONS = [
   { id: 'experiencia', label: 'Experiência', short: 'Exp.', index: '02' },
   { id: 'habilidades', label: 'Habilidades', short: 'Skills', index: '03' },
   { id: 'formacao', label: 'Formação', short: 'Form.', index: '04' },
+  { id: 'portfolio', label: 'Portfólio', short: 'Port.', index: '05' },
 ]
 
 function useDesktopHover() {
@@ -123,6 +125,7 @@ export default function Home() {
                 {section.id === 'experiencia' && <ExperienciaPanel />}
                 {section.id === 'habilidades' && <HabilidadesPanel />}
                 {section.id === 'formacao' && <FormacaoPanel />}
+                {section.id === 'portfolio' && <PortfolioPanel />}
               </div>
             </section>
           )
@@ -252,6 +255,48 @@ function FormacaoPanel() {
       >
         Ver GitHub ↗
       </a>
+    </div>
+  )
+}
+
+function PortfolioPanel() {
+  return (
+    <div className="panel__inner panel__inner--portfolio">
+      {portfolio.map((projeto) => (
+        <article key={projeto.nome} className="project">
+          <header className="project__head">
+            <p className="project__type">{projeto.tipo}</p>
+            <h3 className="project__title">{projeto.nome}</h3>
+            <p className="project__summary">{projeto.resumo}</p>
+          </header>
+
+          <div className="project__points">
+            {projeto.destaques.map((item) => (
+              <div key={item.titulo} className="job__point">
+                <strong className="job__point-title">{item.titulo}</strong>
+                <p className="job__point-text">{item.texto}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="job__tags">
+            {projeto.tags.map((tag) => (
+              <span key={tag} className="tag">
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <a
+            className="panel__cta"
+            href={projeto.url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Abrir AçoFácil ↗
+          </a>
+        </article>
+      ))}
     </div>
   )
 }
